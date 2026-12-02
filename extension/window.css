@@ -1,0 +1,22 @@
+:root { color-scheme: light dark; font: 16px system-ui, sans-serif; }
+body { margin: 0; }
+main { padding: 1rem; }
+h1 { font-size: 1.3rem; margin: 0 0 1rem; }
+label { display: block; margin-top: 0.6rem; }
+.row { display: flex; gap: 0.5rem; align-items: center; }
+.row input, .row select { min-width: 0; flex: 1; }
+.controls { margin-top: 0.8rem; }
+.controls label { margin: 0; }
+.font-controls { flex-wrap: wrap; }
+.font-controls select, .font-controls input { flex: 1 1 6rem; }
+.style-controls label { margin-top: 0.4rem; }
+input, select, button { font: inherit; padding: 0.4rem; }
+button { cursor: pointer; }
+#status { min-height: 1.5em; }
+#output { height: 55vh; overflow: auto; border: 1px solid GrayText; padding: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cue { margin: 0 0 0.8rem; line-height: 1.5; }
+.active { font-weight: bold; border-inline-start: 4px solid currentColor; padding-inline-start: 0.5rem; }
+
+.overlay-controls { margin-top: 1rem; }
+.overlay-controls h2 { font-size: 1.1rem; margin: 0; }
+.overlay-controls label input[type="checkbox"] { margin-inline-end: 0.4rem; }

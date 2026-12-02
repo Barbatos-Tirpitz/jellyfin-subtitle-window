@@ -1,0 +1,11 @@
+# Overlay protocol
+
+The server listens on `127.0.0.1:17896` and accepts valid `chrome-extension://` origins. A new origin requires confirmation in a native dialog. Allowed origins are saved in the Electron user-data `allowed.json`; use the tray **Reset approvals** action to revoke them. Explicit denial closes with code 4001 and suppresses further prompts for that origin for ten minutes; the client stops retrying until the user acts. An unanswered connection closes with code 1008 and retries with backoff. When a new approved client replaces an old one, the old client receives code 4000 and stops reconnecting until its checkbox is toggled. The extension also tries ports 17896–17900.
+
+After approval the server sends `{"type":"ready"}`. The client must not send cues before receiving it. Approved clients send `{"type":"cue","runs":[{"t":"text","i":0,"b":0,"u":0,"c":"#rrggbb"}],"fontFamily":"Arial","fontSize":32}` or `{"type":"clear"}`. Each run has text `t`, italic/bold/underline flags (`0|1`) and a `#rrggbb` color or `null` (invalid colors become `null`). At most 24 runs are accepted, with 1000 UTF-16 code units total and 3072 UTF-8 bytes of JSON-serialized text; frames are capped at 4096 UTF-8 bytes (the extension truncates runs to 3500 bytes at a code-point boundary). A plain `"text"` field is still accepted instead of `runs`. Runs are rendered as spans with `textContent` and style properties only. Repeat active cues every three seconds; they fade after six seconds without a cue. Disconnecting clears the display.
+
+## Moving the overlay
+
+Use the tray item **Move overlay** or the global shortcut **Ctrl+Alt+M** (registration failure is ignored). In move mode the window becomes focusable and receives mouse input, shows a dashed outline and a "Drag to move, click Done" hint; drag it anywhere. Click **Done**, press Escape, or toggle the tray item/shortcut again to save the position (in `settings.json` in the user-data directory, validated and clamped to a display work area), restore click-through and make the window non-focusable. **Reset position** restores the default bottom placement (`--bottom` still applies).
+
+Origins and loopback servers can be impersonated by local programs; this approval mechanism is not mutual authentication. Use only on a trusted machine.

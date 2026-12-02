@@ -1,0 +1,12 @@
+﻿node_modules/
+overlay/node_modules/
+overlay/dist/
+overlay/out/
+*.log
+.DS_Store
+Thumbs.db
+*.mkv
+*.mp4
+*.srt.backup
+.env
+coverage/

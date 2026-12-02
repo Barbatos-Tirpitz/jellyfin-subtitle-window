@@ -1,0 +1,14 @@
+﻿{
+  "name": "jellyfin-subtitle-overlay",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test"
+  },
+  "dependencies": {
+    "electron": "^35.7.5",
+    "ws": "^8.18.3"
+  }
+}

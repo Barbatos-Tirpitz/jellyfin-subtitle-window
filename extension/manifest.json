@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Subtitle Window",
+  "version": "0.1.0",
+  "description": "View browser-exposed subtitle cues in a separate window.",
+  "permissions": ["scripting", "storage"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open Subtitle Window" }
+}
